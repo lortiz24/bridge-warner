@@ -1,6 +1,6 @@
-import { createHash } from 'crypto';
 import { firebaseService } from './firebase';
 import { logger } from './logger';
+import { generateCodeFromEmail as utilGenerateCodeFromEmail } from '../utils/codeGeneratorUtil';
 
 class CodeGeneratorService {
   private readonly MIN_CODE = 100000;
@@ -11,24 +11,9 @@ class CodeGeneratorService {
    * El mismo email siempre genera el mismo código (consistencia)
    */
   generateCodeFromEmail(email: string): string {
-    if (!email || typeof email !== 'string') {
-      throw new Error('Email es requerido y debe ser una cadena válida');
-    }
-
-    // Normalizar email (minúsculas, sin espacios)
-    const normalizedEmail = email.toLowerCase().trim();
-    
-    // Crear hash del email
-    const hash = createHash('sha256').update(normalizedEmail).digest('hex');
-    
-    // Convertir los primeros caracteres del hash a número
-    const hashNumber = parseInt(hash.substring(0, 8), 16);
-    
-    // Mapear a rango de 6 dígitos (100000 - 999999)
-    const code = (hashNumber % (this.MAX_CODE - this.MIN_CODE + 1)) + this.MIN_CODE;
-    
+    const code = utilGenerateCodeFromEmail(email);
     logger.debug(`Código generado para email ${email}: ${code}`);
-    return code.toString();
+    return code;
   }
 
   /**

@@ -4,7 +4,7 @@ import { AttendeeDocument } from '../types';
 import { logger } from './logger';
 
 class FirebaseService {
-  private db: admin.firestore.Firestore;
+  private db!: admin.firestore.Firestore;
   private attendeesCollection: string;
 
   constructor() {

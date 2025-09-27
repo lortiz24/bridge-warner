@@ -4,22 +4,22 @@ import { ServiceConfig } from '../types';
 dotenv.config();
 
 export const config: ServiceConfig = {
-  eventId: process.env.EVENT_ID || '6877ed86ee62eed9950c6ec2',
+  eventId: '6877ed86ee62eed9950c6ec2',
   firebase: {
-    projectId: process.env.FIREBASE_PROJECT_ID || '',
-    privateKeyId: process.env.FIREBASE_PRIVATE_KEY_ID || '',
-    privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n') || '',
-    clientEmail: process.env.FIREBASE_CLIENT_EMAIL || '',
-    clientId: process.env.FIREBASE_CLIENT_ID || '',
-    authUri: process.env.FIREBASE_AUTH_URI || 'https://accounts.google.com/o/oauth2/auth',
-    tokenUri: process.env.FIREBASE_TOKEN_URI || 'https://oauth2.googleapis.com/token',
+    projectId: 'eviusauth',
+    privateKeyId: 'f3c65fd210846c473caa882885b3c93ec1bbc2fc',
+    privateKey: '-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDRPdrk0BmhBfK2\nVt+rMUNpU2Tcwd+/+vnuxaSF7fAlAKrWW/AFN/ANYAeqSQyzX9Iym9ZhVyrINVtk\nvSQD/NTAkl7NM7ZvMD8qmgNdVoy7qRfSvEiuu5/8v++lArx+sigiC6WCSicvVbuq\nfynVBTaC8xgDeRldJoszKxfO8zTFa3bMrkmBjCuAKG/+VKVQIXaFhKRcX7MxDlnO\n6MLxOBJ7uuj1hpn5XaR0DOulyoCaEChNbgfNdlA4Ay391yR9jZjxNx7DnIZZbs5D\nI8tY8+XR+Avf7bNHok3V6lSGm4g2Fpsyt4aCLTZc3NtWuvqFTw9byyn0iwcOB70s\nXzenoMDAgMBAAECggEAW+hKBjhcEY0Ny8bD7yuv2ws84fSspeSFNLqOph9Z3L76\nyzZN6tTjtdRI+aSllgKQTxeBZndFvPQm5UxpDfFXuBBy4LqGtzcff8RvlueF4IYJ\nB1EZsdqLDxd1mWrmxdXWaAHqnJyasqF7UYwSoVVtWL6TfS8Lk41zFjIm/ol4VAAw\nXa7x1RyXZ8YY2SncKOEyW4Hy4r2pswYaxDSMmm7yKKd4IZ+kCRK9w2TWpFbVc13c\n/FqHo4p1wlaahsEQSM9SRZzf1LDkys9oz6tMlAZiKFNnmuBC2uJGeXnn1gd38s0X\nKiTfzb7q+Yr0usmeH2yI50YZ0hdMo9iuDmGU+v3FoQKBgQD9npmsngTlGuFmqcSq\nHyV5ufIvUPYRvWlYMUaHXLXxvUpuBV8IY/NIsV02o74YsoY2LSMOM9r5fGq/Cj+F\nPDrPVSQ+3Z0tlf+rTzhJTbIldNSM8utaRYoPUvytYIoB6NGDr6Kkg6OzxQvrF8/z\n232bruuDv2u6j9XCSj4aIXLtowKBgQDTNJ+AAhFe5Iqj8DGK/7Ro23zqKz2NgeSa\nOOmfmtypsRAl6Sc/Q16+3Q/wQsf/dmzd5+W8i0rjuH40XGMjramAxYuSWbLV4MZk\n5gly3pnHGTQ7r/bGmJYYddNSfwuUbjWdIM3WLKHhLO06s2Mpw42jroTQkWC1qleL\nj3hk6sarIQKBgCt9VNC60BARSfF2zxh0+tIixprCgU+NcVEEMhnoFfL8CJVRKnif\n2wnuEBPchC5r/oOvvcEjtzrs0MktkrLgHx2Kdgqpqdg1ToArt3Uqc4/ktsXsqdry\n7beu/VElqsSlDbhNF9CqGhorgd2wWaJxUtqtZglTe7+kBn2oiXmlnrWNAoGAH4mK\nD5k/csX5lcU2AKVyEP5FRsoyJMEym3zIFdcQAB66ZI7OF3o92Y405RFzv8e1NeV8\nvoymIB7aaYMqIpe56cqVrsLKG3m25jYbTxXCLKKs1ATQepMqRnjBl131IrLaOp49\nXi/H9FG7Erraoc/bhId4uZQbtsS60dIYjikohUECgYEAsVUC1OuiDO+ANPnb+Bqz\nJRMqxOP+Cg9xSgF25wAKMplAmnJGnJKFuX1iBdq081fBkWtfvQABocfT/zGF/7I0\nih+LW/bzzurhRTLhF5BpWgEN14y9k3zmGsB2pW3K9s4Uk76xcSVs51NljhDjRkjB\n8p04efyDnbyQ0xbcrYG/BfE=\n-----END PRIVATE KEY-----\n',
+    clientEmail: 'firebase-adminsdk-54wx8@eviusauth.iam.gserviceaccount.com',
+    clientId: '109819633590491448020',
+    authUri: 'https://accounts.google.com/o/oauth2/auth',
+    tokenUri: 'https://accounts.google.com/o/oauth2/token',
   },
   externalApi: {
-    url: process.env.EXTERNAL_API_URL || '',
-    apiKey: process.env.EXTERNAL_API_KEY,
+    url: 'https://mocion.app/evius/api',
+    apiKey: '',
   },
-  logLevel: process.env.LOG_LEVEL || 'info',
-  port: parseInt(process.env.PORT || '3000', 10),
+  logLevel: 'info',
+  port: 3000,
 };
 
 export const validateConfig = (): void => {
