@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: warner-event-processor
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: PORT
+        value: 3000
+      - key: EVENT_ID
+        value: 6877ed86ee62eed9950c6ec2
+      # Las siguientes variables deben configurarse en Render Dashboard
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY_ID
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_CLIENT_ID
+        sync: false
+      - key: EXTERNAL_API_URL
+        sync: false
+      - key: EXTERNAL_API_KEY
+        sync: false
